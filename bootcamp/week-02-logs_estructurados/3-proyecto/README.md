@@ -2,6 +2,12 @@
 
 ⏱ 3 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Contexto
 
 En la semana 01 diagnosticaste dos averías con logs de texto y apuntaste lo que te faltó: duración, un identificador común, estructura y ningún dato personal. Esta semana se lo das a la tienda entera. Cuando termines, cualquier pregunta sobre un pedido concreto se responderá con una consulta de `jq` que funcione igual en los cuatro servicios.

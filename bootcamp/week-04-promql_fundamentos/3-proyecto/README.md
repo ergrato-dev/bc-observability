@@ -2,6 +2,12 @@
 
 ⏱ 3 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Contexto
 
 En la semana 01 escribiste las preguntas que la tienda tenía que poder responder: cuántos pedidos entran y cuántos fallan, cuánto tarda un checkout, qué paso es el lento, cuántos cobros se pierden. En la 03 la instrumentaste. Esta semana escribes las respuestas: veinte consultas PromQL, una por archivo, que cualquiera del equipo puede ejecutar y que serán los paneles de la semana 06 y las alertas de la 07.

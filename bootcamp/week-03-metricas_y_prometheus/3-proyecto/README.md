@@ -2,6 +2,12 @@
 
 ⏱ 3 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Contexto
 
 En la semana 02 la tienda aprendió a contar lo que le pasa a cada pedido, línea a línea. Esta semana aprende a contarlo en números: cuántas peticiones atiende cada endpoint, cuántas fallan y cuánto tardan, en los cuatro servicios y con los mismos nombres. Prometheus los descubre solo en Docker y los guarda junto con las métricas del host y de cada contenedor. Es la base de las consultas de la semana 04, los dashboards de la 06 y las alertas de la 07.

@@ -23,6 +23,20 @@
 
 A **22-week Zero to Advanced** bootcamp (~5 months) on **observability with open source tools**. Self-paced, **10 h/week**, 100% hands-on. You start debugging a microservices shop blind and finish operating a full platform: logs, metrics, traces and profiles with OpenTelemetry, alerts that only page for real problems, SLOs with error budgets, scale, Kubernetes, and AI applied to telemetry analysis.
 
+<!-- uso-ia:inicio -->
+## 🤖 AI Use and Academic Integrity
+
+> [!IMPORTANT]
+> **You may use AI, but you must disclose and cite it.** Every submission includes a `USO-IA.md` file,
+> even if you did not use AI. Submissions without it are not graded. Concealing AI use is treated as
+> plagiarism.
+
+- 📜 [AI use policy](docs/uso-de-ia.md) (in Spanish): what to disclose, how to cite it and how it affects grading.
+- 📝 [`USO-IA.md` template](docs/plantillas/USO-IA.md) (in Spanish): copy it into every submission.
+
+This material was developed with the assistance of generative AI. The commit history records the participation of Claude (Anthropic). The bootcamp author is responsible for its content.
+<!-- uso-ia:fin -->
+
 ## 🗓️ Structure
 
 | Phase | Weeks | Hours | Main topics |

@@ -2,6 +2,12 @@
 
 ⏱ 3 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Contexto
 
 La libreta de la semana 04 responde las preguntas de la tienda, pero cada panel y cada alerta que la use recalculará la consulta entera sobre los datos en crudo, cada pocos segundos. Esta semana precalculas lo que se va a consultar sin parar: RED por servicio, percentiles por ruta y las métricas de negocio. Las semanas 06 (dashboards), 07 (alertas) y 15 (SLO) se construyen sobre estas reglas, así que llevan tests: si alguien las rompe, falla un test y no una alerta en producción.

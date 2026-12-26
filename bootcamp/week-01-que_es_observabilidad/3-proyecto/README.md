@@ -2,6 +2,12 @@
 
 ⏱ 3 h
 
+<!-- uso-ia:inicio -->
+> [!IMPORTANT]
+> **Declara el uso de IA.** Tu entrega incluye un archivo `USO-IA.md`, también si no usaste IA. Sin él
+> no se evalúa. Copia la [plantilla](../../../docs/plantillas/USO-IA.md) y lee la [política de uso de IA](../../../docs/uso-de-ia.md).
+<!-- uso-ia:fin -->
+
 ## Contexto
 
 Mañana te toca la guardia de la tienda y hoy no podrías explicar por qué falla un checkout. Antes de instrumentar nada necesitas un mapa: qué piezas hay, qué preguntas tienes que poder responder, qué medirías en cada servicio y recurso, y en qué orden añadirás cada señal. Este documento es la base de las 21 semanas siguientes: las consultas de la semana 04 y los SLOs de la semana 15 salen de aquí.
