@@ -1,6 +1,6 @@
 # Política de Seguridad
 
-## Versiónes Soportadas
+## Versiones soportadas
 
 | Versión | Soportada |
 | ------- | --------- |

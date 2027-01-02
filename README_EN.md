@@ -72,11 +72,11 @@ This material was developed with the assistance of generative AI. The bootcamp a
 | 21 | Incident response and troubleshooting |
 | 22 | Capstone project |
 
-Each week: minimal theory (≤ 45 min), 10 knowledge questions, 6 labs (~60 min each) and a 3 h project that adds one layer to `tienda`, the uninstrumented microservices app every week builds on. Assessment: Knowledge 30% / Performance 40% / Product 30%, at least 70% in each. Autograding: `./scripts/verificar-semana.sh NN`.
+Each week: minimal theory (≤ 45 min), 10 knowledge questions, 6 labs (~60 min each) and a 3 h project that adds one layer to `tienda`, the uninstrumented microservices app every week builds on. Assessment: Knowledge 30% / Performance 40% / Product 30%, at least 70% in each. Autograding: `./scripts/verificar-semana.sh NN`. To go further with detection, root cause analysis and agents over telemetry, continue with [bc-aiops](https://github.com/ergrato-dev/bc-aiops).
 
 ## 🛠️ Tools
 
-All open source: OpenTelemetry, Prometheus, Alertmanager, Thanos, Sloth, Loki, Fluent Bit, Jaeger, Tempo, Pyroscope, Grafana, kind, Helm, Ollama, OpenLLMetry, Langfuse, k6, toxiproxy. Python always with **uv** + FastAPI, Node.js always with **pnpm**. Pinned versions: [docs/stack-versions.md](docs/stack-versions.md).
+All open source: OpenTelemetry, Prometheus, Alertmanager, Thanos, Sloth, Loki, Fluent Bit, Jaeger, Tempo, Pyroscope, Grafana, kind, Helm, Ollama, OpenLLMetry, mcp-grafana, HolmesGPT, k6, toxiproxy. Python always with **uv** + FastAPI, Node.js always with **pnpm**. Pinned versions: [docs/stack-versions.md](docs/stack-versions.md).
 
 ## 🚀 Quick start
 

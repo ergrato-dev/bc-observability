@@ -130,18 +130,18 @@ week-NN-nombre_del_tema/
 │   ├── README.md              # Índice de labs con duración
 │   └── lab-NN-nombre/
 │       ├── README.md          # Enunciado, instrucciones, criterios de éxito
-│       ├── starter/           # Punto de partida con TODOs
-│       └── solucion/          # Solución de referencia
+│       └── starter/           # Punto de partida con TODOs
 ├── 3-proyecto/
 │   ├── README.md              # Capa de la tienda: entregables y requisitos verificables
-│   ├── starter/
-│   └── solucion/
+│   └── starter/               # Solo lo nuevo: se copia sobre mi-tienda/
 ├── 4-recursos/
 │   ├── ebooks-free/README.md
 │   ├── videografia/README.md
 │   └── webgrafia/README.md
 └── 5-glosario/README.md       # Término | Definición | Ejemplo
 ```
+
+**Sin soluciones en este repositorio**, ni publicadas ni ignoradas por git: `verificar-enlaces.sh` falla si aparece una carpeta `solucion/` o `solution/`. Los labs no llevan solución. La del proyecto vive en el repo privado, en `../bc-instructor/bc-observability/week-NN-slug/3-proyecto/solucion/`.
 
 Plantillas de cada archivo: [`bootcamp/PLANTILLA-SEMANA.md`](bootcamp/PLANTILLA-SEMANA.md).
 
@@ -163,7 +163,9 @@ Plantillas de cada archivo: [`bootcamp/PLANTILLA-SEMANA.md`](bootcamp/PLANTILLA-
 - Puertos en el host: `catalogo` 18001, `pedidos` 18002, `pagos` 18003, `notificaciones` 18004, RabbitMQ 15672, toxiproxy 8474. Los backends de observabilidad que añada cada semana usan sus puertos estándar (Prometheus 9090, Grafana 3000, etc.), siempre en `127.0.0.1`.
 - Averías latentes que el alumno descubre (no se anuncian en el código): consulta N+1 de categorías en `GET /products`, búsqueda `?q=` que puntúa en Python todo el catálogo (el hot path de la S14; su coste se ajusta al escribir esa semana), y datos personales en los logs de `pedidos` y `notificaciones` (marcados como antipatrón, se corrigen en la S02).
 - `./app/scripts/smoke-test.sh` tiene que pasar después de cualquier cambio en `app/`.
-- `app/` es siempre la tienda **sin instrumentar**. Las semanas que cambian código traen su propia copia de los servicios en `3-proyecto/starter/` (la `solucion/` de la semana anterior, o `app/` si es la primera), con la misma estructura que `app/`: `Dockerfile.python`, `catalogo/`, `pedidos/`, `pagos/`, `notificaciones/` y, desde la S03, la configuración de los backends (`prometheus/`…), que `compose.yaml` monta desde `${TIENDA_SRC:-.}`. Las dependencias nuevas de la semana ya van en sus lockfiles. `TIENDA=<carpeta> ./scripts/lab-up.sh` la construye; el primer check de `checks.json` lo hace con `TIENDA={proyecto}`.
+- `app/` es siempre la tienda **sin instrumentar**. El alumno crea en la S02 su copia, `mi-tienda/`, y la conserva hasta el final: la tienda es **acumulativa**.
+- `3-proyecto/starter/` es la **capa** de la semana y se aplica con `cp -r <starter>/. mi-tienda/`. Trae solo lo nuevo: manifiestos y lockfiles con las dependencias de la semana, configuración de backends con TODOs. Nunca lleva código resuelto de una semana anterior: sería publicar su solución. El `prometheus/prometheus.yml` y demás archivos que el alumno ya editó no se repiten en capas posteriores.
+- `compose.yaml` construye y monta la tienda desde `${TIENDA_SRC:-.}`; `TIENDA=<carpeta> ./scripts/lab-up.sh` lo fija. Desde la S02, `checks.json` lleva `"entrega": "mi-tienda"` y su primer check arranca la tienda con `TIENDA={proyecto}`.
 
 ## Estándares de código
 
@@ -188,7 +190,7 @@ Plantillas de cada archivo: [`bootcamp/PLANTILLA-SEMANA.md`](bootcamp/PLANTILLA-
 3. **Contexto** — máx. 3 párrafos o bullets; no repetir lo que ya está en 1-teoria
 4. **Instrucciones** — pasos numerados, con comandos exactos y salida esperada
 5. **Criterios de éxito** — verificables con una consulta o un comando (`curl -s localhost:9090/api/v1/query ...` devuelve X)
-7. **Reto extra** (opcional)
+6. **Reto extra** (opcional)
 
 ## Estructura del README.md de semana
 
@@ -241,7 +243,7 @@ Diagramas **SVG** (`NN-nombre.svg`, en orden de lectura): **los que la semana ne
 
 ### 4-recursos/
 - `ebooks-free/`: `| Título | Formato | Descripción | Enlace |`, mínimo 2.
-- `videografia/`: `| Título | Canal | Duración | Enlace |`, mínimo 3; en español si existe con calidad.
+- `videografia/`: `| Título | Canal | Duración | Publicado | Enlace |`. Solo videos de menos de un año, con su fecha real (`datePublished` de la página); sin mínimo. En español si existe con calidad. Si no hay ninguno que valga la pena, se remite a la webgrafía. `verificar-enlaces.sh` falla cuando uno cumple el año: se retira.
 - `webgrafia/`: `| Recurso | Descripción |`, 3–5, priorizando documentación oficial del proyecto.
 
 Solo enlaces comprobados al escribir la semana; nada inventado.
@@ -256,15 +258,17 @@ Solo enlaces comprobados al escribir la semana; nada inventado.
 ```bash
 ./scripts/verificar-enlaces.sh              # estructura, enlaces, voseo, uv/pnpm, imágenes
 ./scripts/verificar-semana.sh --doctor      # entorno
-./scripts/verificar-semana.sh NN            # autograding contra starter/
-ENTREGA=solucion ./scripts/verificar-semana.sh NN   # autograding contra solucion/
+./scripts/verificar-semana.sh NN            # autograding contra mi-tienda/ (S01: starter/)
+ENTREGA=../bc-instructor/bc-observability/week-NN-slug/3-proyecto/solucion \
+  ./scripts/verificar-semana.sh NN          # autograding contra la solución
 ```
 
 ## Notas para Claude al generar contenido
 
 - Lee este archivo y `bootcamp/PLANTILLA-SEMANA.md` antes de generar.
-- Cada semana nueva lleva `checks.json` escrito **antes** que el contenido; debe fallar contra `starter/` y pasar contra `solucion/`.
-- Las soluciones se moverán al repo privado `ergrato-dev/bc-observability-instructor` (misma ruta relativa); hasta entonces viven aquí.
+- Cada semana nueva lleva `checks.json` escrito **antes** que el contenido; debe fallar con la solución de la semana anterior más la capa nueva, y pasar con la solución de la semana.
+- La solución del proyecto se escribe directamente en `../bc-instructor/bc-observability/`, es la tienda **completa** (servicios, configuración y `USO-IA.md`) y se hace commit allí solo de esa carpeta. Nunca se crea aquí.
+- Al empezar cada bloque de semanas, revisa los avisos de seguridad de las piezas fijadas en `docs/stack-versions.md`, en GitHub (`gh api repos/<dueño>/<repo>/security-advisories`) y no solo en OSV, que no los tiene todos. Ninguna versión con menos de 7 días.
 - Antes de fijar una versión, verifícala (tag existente, fecha, fuente) y anótala en `docs/stack-versions.md`. Nunca inventes una versión ni un enlace.
 - Mide la RAM real de cada perfil al escribir su semana y reemplaza la estimación de `docs/perfiles-de-laboratorio.md`.
 - No generes contenido de semanas futuras si no se pidió explícitamente.

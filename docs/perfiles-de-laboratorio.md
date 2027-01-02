@@ -15,7 +15,7 @@ Todo el laboratorio corre en Docker Compose desde `app/compose.yaml`, salvo la S
 | `traces` | Jaeger, Collector, Tempo | `logs` | 09-13 | ~5-6 GB |
 | `profiles` | Pyroscope, OBI | `traces` | 14-16 | ~6-7 GB |
 | `scale` | Segundo Prometheus, Thanos | `metrics` | 17 | ~5 GB |
-| `ai` | Ollama, asistente, Langfuse | `traces` | 20 | ~8-9 GB |
+| `ai` | Ollama, asistente | `traces` | 20 | ~7-8 GB |
 
 La Semana 18 no usa Compose: `./scripts/lab-down.sh` primero y después el clúster kind de la semana (~6-7 GB con kube-prometheus-stack, Loki y el Collector).
 

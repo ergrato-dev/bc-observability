@@ -127,6 +127,7 @@ Una tienda de microservicios que recibes **sin instrumentar** y que observas un 
 ### 🔑 Componentes clave
 
 - 📖 **Teoría**: contexto mínimo indispensable (máx. 45 min/semana)
+- 🧭 **Después de este bootcamp**: [bc-aiops](https://github.com/ergrato-dev/bc-aiops) sigue con detección, causa raíz y agentes sobre la telemetría
 - 💻 **Práctica**: 6 labs progresivos con starter y criterios de éxito verificables
 - 🐛 **Averías inyectadas**: diagnosticas fallos reales con la señal de cada semana
 - 🤖 **Autograding**: `./scripts/verificar-semana.sh NN` comprueba tu trabajo ([cómo funciona](docs/autograding.md))
@@ -147,7 +148,7 @@ Todas open source. Versiones fijadas y fuente de cada una: [docs/stack-versions.
 | Perfiles | Pyroscope |
 | Visualización | Grafana |
 | Kubernetes | kind, Helm, kube-prometheus-stack, OpenTelemetry Operator |
-| IA local | Ollama, OpenLLMetry, Langfuse, mcp-grafana, HolmesGPT, K8sGPT |
+| IA local | Ollama, OpenLLMetry, mcp-grafana, HolmesGPT |
 | Carga y caos | k6, toxiproxy |
 | App | Python + **uv** (nunca pip), FastAPI · Node.js + **pnpm** (nunca npm), Express |
 | Entorno | Docker Engine + plugin `docker compose`, bash, jq, curl |
@@ -164,7 +165,7 @@ cd bc-observability
 ./scripts/verificar-semana.sh --doctor     # comprueba tu entorno
 ```
 
-Empieza por la Semana 01 desde el [índice del bootcamp](bootcamp/README.md). Trabajas en las carpetas `starter/`; al terminar la semana, desde la raíz del repositorio:
+Empieza por la Semana 01 desde el [índice del bootcamp](bootcamp/README.md). En la semana 02 creas `mi-tienda/`, tu copia de la app, y la haces crecer hasta el final ([cómo funciona](docs/proyecto-hilo-conductor.md#tu-copia-de-la-tienda)). Al terminar la semana, desde la raíz del repositorio:
 
 ```bash
 ./scripts/verificar-semana.sh 01

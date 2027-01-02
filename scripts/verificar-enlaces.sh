@@ -12,6 +12,8 @@
 #  10. Python con uv y Node.js con pnpm: sin requirements.txt, package-lock.json,
 #      pip install, npm install ni npx.
 #  11. Puertos de Compose publicados solo en 127.0.0.1.
+#  12. Sin soluciones: ninguna carpeta solucion/ ni solution/.
+#  13. Videos con fecha de publicacion (AAAA-MM-DD) en su linea y menos de un ano.
 #
 # Las comprobaciones 3, 6 (en bootcamp/), 7 y 8 (en bootcamp/) solo se aplican
 # a las semanas marcadas con ✅ en bootcamp/README.md.
@@ -179,6 +181,22 @@ while IFS= read -r f; do
   fi
 done < <(find app bootcamp \( -name "compose*.yaml" -o -name "compose*.yml" -o -name "docker-compose*.y*ml" \) \
            -not -path "*/node_modules/*" 2>/dev/null)
+
+echo "== 12. Sin soluciones publicadas =="
+while IFS= read -r d; do
+  echo "SOLUCION EN EL BOOTCAMP (va en bc-instructor): $d"; fail=1
+done < <(find . -type d \( -name solucion -o -name solution \) -not -path "./.git/*" -not -path "*/node_modules/*")
+
+echo "== 13. Videos de menos de un ano =="
+limite=$(date -d '1 year ago' +%F)
+while IFS= read -r linea; do
+  fecha=$(grep -oE '20[0-9]{2}-[0-9]{2}-[0-9]{2}' <<<"$linea" | head -1 || true)
+  if [ -z "$fecha" ]; then
+    echo "VIDEO SIN FECHA: $linea"; fail=1
+  elif [[ "$fecha" < "$limite" ]]; then
+    echo "VIDEO DE MAS DE UN ANO ($fecha): $linea"; fail=1
+  fi
+done < <(grep -rnE --include='*.md' 'youtube\.com/|youtu\.be/|vimeo\.com/' bootcamp docs README.md README_EN.md || true)
 
 if [ "$fail" -eq 0 ]; then
   echo "OK: sin problemas detectados."
