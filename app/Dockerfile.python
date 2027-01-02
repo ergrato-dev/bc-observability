@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
 # Imagen común de los servicios Python de la tienda (catalogo, pedidos, pagos).
 # Se construye con el contexto de cada servicio: compose.yaml -> build.context.
-FROM python:3.14.10-slim-trixie
+FROM python:3.14.11-slim-trixie
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.6 /uv /usr/local/bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.13.17 /uv /usr/local/bin/uv
 
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \

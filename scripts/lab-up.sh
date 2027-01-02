@@ -6,8 +6,8 @@
 #   ./scripts/lab-up.sh metrics    tienda + métricas
 #
 #   TIENDA=<carpeta> construye la tienda desde esa carpeta en lugar de app/.
-#   Desde la semana 02 apunta al proyecto de la semana, por ejemplo:
-#   TIENDA=bootcamp/week-02-logs_estructurados/3-proyecto/starter ./scripts/lab-up.sh
+#   Desde la semana 02 apunta a tu copia:
+#   TIENDA=mi-tienda ./scripts/lab-up.sh
 #
 # Perfiles, qué incluye cada uno y RAM: docs/perfiles-de-laboratorio.md
 # Idempotente: si algo ya corre, lo deja como está (o lo recrea si cambió).
@@ -44,7 +44,7 @@ for p in "${perfiles[@]}"; do args+=(--profile "$p"); done
 # Prometheus lee el socket de Docker para descubrir sus targets: necesita el
 # grupo dueño del socket tal como lo ve un contenedor (en Colima no es el del host).
 if [[ " ${perfiles[*]} " == *" metrics "* ]]; then
-  DOCKER_GID="$(docker run --rm --entrypoint stat -v /var/run/docker.sock:/s prom/prometheus:v3.15.1 -c %g /s)"
+  DOCKER_GID="$(docker run --rm --entrypoint stat -v /var/run/docker.sock:/s prom/prometheus:v3.17.0 -c %g /s)"
   export DOCKER_GID
 fi
 

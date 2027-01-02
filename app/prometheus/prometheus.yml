@@ -1,6 +1,6 @@
 # Configuración de Prometheus de la tienda sin instrumentar: solo se scrapea a
-# sí mismo. Desde la semana 03, cada semana trae la suya en su copia de la
-# tienda (<copia>/prometheus/prometheus.yml).
+# sí mismo. Desde la semana 03, la tuya vive en
+# mi-tienda/prometheus/prometheus.yml.
 global:
   scrape_interval: 15s
 

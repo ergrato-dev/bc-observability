@@ -9,9 +9,10 @@ import os
 import unicodedata
 from contextlib import asynccontextmanager
 from difflib import SequenceMatcher
+from typing import Annotated
 
 import redis.asyncio as redis
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.encoders import jsonable_encoder
 from psycopg.rows import dict_row
 from psycopg_pool import AsyncConnectionPool
@@ -53,7 +54,9 @@ async def health():
 
 
 @app.get("/products")
-async def list_products(q: str | None = None, limit: int = 20):
+async def list_products(
+    q: str | None = None, limit: Annotated[int, Query(ge=1, le=100)] = 20
+):
     async with pool.connection() as conn:
         if q:
             rows = await conn.execute(

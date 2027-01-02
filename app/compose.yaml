@@ -5,8 +5,8 @@
 # docs/perfiles-de-laboratorio.md.
 #
 # El código de los servicios se construye desde app/ o, si se define
-# TIENDA_SRC (ruta absoluta), desde esa carpeta: así cada semana trabaja sobre
-# su propia copia de la tienda. Úsalo a través de lab-up.sh con TIENDA=<carpeta>.
+# TIENDA_SRC (ruta absoluta), desde esa carpeta: así trabajas sobre tu
+# propia copia, mi-tienda/, sin tocar app/. Úsalo a través de lab-up.sh con TIENDA=<carpeta>.
 #
 # Prometheus descubre sus targets en Docker: scrapea los contenedores con la
 # etiqueta prometheus.io/scrape=true, en el puerto de prometheus.io/port.
@@ -117,7 +117,7 @@ services:
 
   # ── Dependencias ────────────────────────────────────────────────────────
   postgres:
-    image: postgres:18.6-alpine
+    image: postgres:18.7-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: tienda
@@ -133,7 +133,7 @@ services:
       retries: 10
 
   valkey:
-    image: valkey/valkey:9.1.3-alpine
+    image: valkey/valkey:9.1.5-alpine
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "valkey-cli", "ping"]
@@ -142,7 +142,7 @@ services:
       retries: 10
 
   rabbitmq:
-    image: rabbitmq:4.3.7-management-alpine
+    image: rabbitmq:4.3.9-management-alpine
     restart: unless-stopped
     environment:
       RABBITMQ_DEFAULT_USER: tienda
@@ -169,7 +169,7 @@ services:
       - "127.0.0.1:8474:8474"     # API de toxiproxy
 
   trafico:
-    image: grafana/k6:1.8.2
+    image: grafana/k6:1.8.3
     restart: unless-stopped
     command: ["run", "--quiet", "--summary-mode=disabled", "/scripts/compra.js"]
     environment:
@@ -185,7 +185,7 @@ services:
 
   # ── Métricas (perfil metrics) ───────────────────────────────────────────
   prometheus:
-    image: prom/prometheus:v3.15.1
+    image: prom/prometheus:v3.17.0
     profiles: [metrics]
     restart: unless-stopped
     command:
@@ -214,7 +214,7 @@ services:
       retries: 5
 
   node-exporter:
-    image: prom/node-exporter:v1.12.1
+    image: prom/node-exporter:v1.13.1
     profiles: [metrics]
     restart: unless-stopped
     command:
@@ -231,7 +231,7 @@ services:
       - "127.0.0.1:9100:9100"
 
   cadvisor:
-    image: ghcr.io/google/cadvisor:0.60.6
+    image: ghcr.io/google/cadvisor:0.61.1
     profiles: [metrics]
     restart: unless-stopped
     command:

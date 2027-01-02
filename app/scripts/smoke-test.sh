@@ -2,7 +2,8 @@
 #
 # smoke-test.sh — comprueba que la tienda funciona de punta a punta:
 # salud de los servicios, un pedido pagado que llega a notificaciones y un
-# pedido con el cobro fallido que devuelve 402.
+# pedido con el cobro fallido que devuelve 402. También exige que cada tabla y
+# columna de la base de datos tenga su descripción.
 #
 # Uso (con el laboratorio levantado): ./app/scripts/smoke-test.sh
 
@@ -29,6 +30,20 @@ ok "Los cuatro servicios responden /health"
 
 [[ "$(curl -sf "$CATALOGO/products?limit=5" | jq length)" == 5 ]] || fallo "catalogo no lista productos"
 ok "catalogo lista productos"
+
+sin_comentario=$(docker compose -f "$(dirname "${BASH_SOURCE[0]}")/../compose.yaml" exec -T postgres \
+  psql -U tienda -d tienda -v ON_ERROR_STOP=1 -Atc "
+    SELECT c.relname || coalesce('.' || a.attname, '')
+    FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace AND n.nspname = 'public'
+    LEFT JOIN pg_attribute a ON a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped
+    WHERE c.relkind IN ('r', 'p') AND col_description(c.oid, a.attnum) IS NULL
+    UNION ALL
+    SELECT c.relname FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace AND n.nspname = 'public'
+    WHERE c.relkind IN ('r', 'p') AND obj_description(c.oid, 'pg_class') IS NULL")
+[[ -z "$sin_comentario" ]] || fallo "Sin COMMENT en la base de datos (si tu volumen es antiguo: ./scripts/lab-down.sh --limpiar): $(paste -sd ' ' <<<"$sin_comentario")"
+ok "Todas las tablas y columnas tienen descripción"
 
 # Averías bajo control durante la prueba; al salir se restauran las que había.
 averias=$(curl -sf "$PAGOS/admin/faults")
