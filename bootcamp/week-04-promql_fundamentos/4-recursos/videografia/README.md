@@ -1,13 +1,12 @@
 # Videografía — Semana 04
 
-No hay material en español sobre PromQL con calidad suficiente; los vídeos de YouTube tienen subtítulos automáticos traducibles.
+Solo videos publicados hace menos de un año, con su fecha. Lo demás está en la [webgrafía](../webgrafia/README.md).
 
-| Título | Canal | Duración | Enlace |
-|---|---|---|---|
-| PromQL Data Selection Explained: Selectors, Lookback Delta, Offsets, and Absolute "@" Timestamps | Prometheus Monitoring with Julius \| PromLabs | 13 min | [YouTube](https://www.youtube.com/watch?v=xIAEEQwUBXQ) |
-| Understanding Counter Rates and Increases in PromQL: Reset Handling, Extrapolation, Edge Cases | Prometheus Monitoring with Julius \| PromLabs | 11 min | [YouTube](https://www.youtube.com/watch?v=7uy_yovtyqw) |
-| PromCon 2024: Inside a PromQL Query: Understanding the Mechanics | Prometheus Monitoring | 28 min | [YouTube](https://www.youtube.com/watch?v=t53-7vUhbqY) |
-| Taking the Guesswork out of Your PromQL | Kinvolk | 26 min | [YouTube](https://www.youtube.com/watch?v=3hKdcFwMozI) |
+| Título | Canal | Duración | Publicado | Enlace |
+|---|---|---|---|---|
+| Engineering PromQL Queries for Prometheus and OpenTelemetry Convergence — Serena Kei y Stephen Lang | CNCF | 26 min | 2026-11-02 | [YouTube](https://www.youtube.com/watch?v=WyfsZj8Sre0) |
+
+En inglés. Usa métricas de Kubernetes (semana 18) y de OpenTelemetry (semana 10): míralo al terminar los labs, para ver PromQL fuera de la tienda.
 
 ---
 

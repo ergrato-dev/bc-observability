@@ -38,7 +38,7 @@ Desde la raíz del repositorio, con la tienda de la semana levantada. Trabajas e
 
 3. Valida y recarga. `promtool check config` valida también las reglas de `rule_files`:
    ```bash
-   docker run --rm -v "$PWD/$TIENDA/prometheus:/w" -w /w --entrypoint promtool prom/prometheus:v3.15.1 check config prometheus.yml
+   docker run --rm -v "$PWD/$TIENDA/prometheus:/w" -w /w --entrypoint promtool prom/prometheus:v3.17.0 check config prometheus.yml
    curl -s -X POST 127.0.0.1:9090/-/reload
    curl -s 127.0.0.1:9090/api/v1/rules | jq '.data.groups[].rules[] | {name, health, lastError}'
    ./scripts/promql.sh 'job:http_server_requests:rate5m'

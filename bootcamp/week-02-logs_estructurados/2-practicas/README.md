@@ -1,9 +1,9 @@
 # Prácticas — Semana 02
 
-Todos los labs usan el perfil `core` y trabajan sobre **tu copia de la tienda** en `3-proyecto/starter/`. En cada terminal, desde la raíz del repositorio:
+Todos los labs usan el perfil `core` y trabajan sobre **tu copia de la tienda**, `mi-tienda/`, que creas en el [lab 01](lab-01-logs-json-con-structlog/README.md) y conservas hasta el final del bootcamp. Después, en cada terminal, desde la raíz del repositorio:
 
 ```bash
-export TIENDA=bootcamp/week-02-logs_estructurados/3-proyecto/starter
+export TIENDA=mi-tienda
 ./scripts/lab-up.sh
 ```
 

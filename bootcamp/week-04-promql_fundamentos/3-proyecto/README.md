@@ -14,13 +14,11 @@ En la semana 01 escribiste las preguntas que la tienda tenía que poder responde
 
 ## Punto de partida
 
+Tu tienda de la semana anterior, `mi-tienda/`, más la capa de esta semana:
+
 ```
-starter/                     la solución de la semana 03, sin cambios de código
-├── Dockerfile.python
-├── catalogo/ pedidos/ pagos/ notificaciones/
-├── prometheus/
-│   └── prometheus.yml
-└── libreta/                 nuevo: 20 archivos .promql con la pregunta y lo que debe devolver
+starter/                     se copia sobre mi-tienda/ antes del lab 01
+└── libreta/                 20 archivos .promql con la pregunta y lo que debe devolver
     ├── 01-pedidos-por-segundo.promql
     ├── …
     └── 20-pedidos-en-la-ultima-hora.promql
@@ -29,14 +27,14 @@ starter/                     la solución de la semana 03, sin cambios de códig
 Se arranca con:
 
 ```bash
-export TIENDA=bootcamp/week-04-promql_fundamentos/3-proyecto/starter
+export TIENDA=mi-tienda
 ./scripts/lab-up.sh metrics
 ```
 
 Cada archivo empieza con dos comentarios: la pregunta y la forma exacta del resultado (qué labels lleva cada serie, en qué unidad y con qué ventana). Escribe la consulta debajo; puede ocupar varias líneas y llevar más comentarios. Evalúa cada una con:
 
 ```bash
-./scripts/promql.sh bootcamp/week-04-promql_fundamentos/3-proyecto/starter/libreta/01-pedidos-por-segundo.promql
+./scripts/promql.sh mi-tienda/libreta/01-pedidos-por-segundo.promql
 ```
 
 o toda la libreta con el `informe.sh` del lab 06.

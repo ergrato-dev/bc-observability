@@ -1,13 +1,13 @@
 # Videografía — Semana 05
 
-No hay material en español de calidad sobre estos temas; los vídeos de YouTube tienen subtítulos automáticos traducibles.
+Solo videos publicados hace menos de un año, con su fecha. Lo demás está en la [webgrafía](../webgrafia/README.md).
 
-| Título | Canal | Duración | Enlace |
-|---|---|---|---|
-| Recording Rules in Prometheus with Examples: Best Practices for Prometheus Recording Rules | DevOps Hint | 21 min | [YouTube](https://www.youtube.com/watch?v=Kk3uDNV0EQw) |
-| Native Histograms in Prometheus | Cloud Native Zurich (Julius Volz) | 25 min | [YouTube](https://www.youtube.com/watch?v=NDb9yZl1u1Y) |
-| PromCon EU 2022: PromQL for Native Histograms | Prometheus Monitoring | 34 min | [YouTube](https://www.youtube.com/watch?v=fikCqhlUOmQ) |
-| SREcon23 EMEA: How to Use Prometheus's Native Histograms | USENIX | 36 min | [YouTube](https://www.youtube.com/watch?v=gwDfqflvcII) |
+| Título | Canal | Duración | Publicado | Enlace |
+|---|---|---|---|---|
+| Benefit from Native Histograms Without Breaking Your PromQL Queries — Raphaël Bizos y Bartłomiej Płotka | CNCF | 27 min | 2026-11-02 | [YouTube](https://www.youtube.com/watch?v=o9hvgdsyxCk) |
+| From Buckets to Native Histograms: Lessons from a Production Migration — Shivani Rathod y Rushabh Shah | CNCF | 28 min | 2026-11-02 | [YouTube](https://www.youtube.com/watch?v=hQic5lvKCNg) |
+
+En inglés. Los dos amplían el lab 04.
 
 ---
 

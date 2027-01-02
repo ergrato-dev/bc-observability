@@ -18,7 +18,7 @@ Al terminar esta semana, podrás:
 
 - [Semana 02](../week-02-logs_estructurados/README.md) completada
 - Perfil de laboratorio: `metrics` (`./scripts/lab-up.sh metrics`, ~0,6 GB de RAM)
-- Esta semana la tienda se construye desde tu copia en `3-proyecto/starter/`: `export TIENDA=bootcamp/week-03-metricas_y_prometheus/3-proyecto/starter` antes de `./scripts/lab-up.sh metrics`. Los clientes de Prometheus ya están en los lockfiles: no necesitas uv ni pnpm en tu máquina.
+- Sigues sobre `mi-tienda/`, con los requisitos de la semana 02 en verde. Antes del lab 01, aplica la [capa de la semana](2-practicas/README.md). Los clientes de Prometheus ya están en los lockfiles: no necesitas uv ni pnpm en tu máquina.
 
 ## Contenido
 
@@ -55,7 +55,7 @@ Diagramas de apoyo en [0-assets/](0-assets/01-un-histograma-por-dentro.svg); rec
 
 ## Verificación de completitud
 
-Desde la raíz del repositorio (el autograding reconstruye la tienda desde `3-proyecto/starter/` con el perfil `metrics`):
+Desde la raíz del repositorio (el autograding reconstruye la tienda desde `mi-tienda/` con el perfil `metrics`):
 
 ```bash
 ./scripts/verificar-semana.sh 03

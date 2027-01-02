@@ -8,15 +8,22 @@ Convertir todos los logs de `catalogo`, los suyos y los de uvicorn, en líneas J
 
 ## Contexto
 
-- Esta semana trabajas sobre tu propia copia de la tienda, en `3-proyecto/starter/`. Ya trae `structlog` y `pino` en sus `uv.lock` y `pnpm-lock.yaml`, así que no necesitas uv ni pnpm en tu máquina.
+- Desde esta semana trabajas sobre tu propia copia de la tienda, `mi-tienda/`. Es acumulativa: cada semana le añade una capa y la siguiente parte de lo que tú dejaste.
+- La capa de cada semana está en `3-proyecto/starter/` y trae solo lo nuevo. La de esta añade `structlog` y `pino` a los manifiestos y lockfiles, así que no necesitas uv ni pnpm en tu máquina.
 - `./scripts/lab-up.sh` construye la tienda desde la carpeta de la variable `TIENDA`. Sin ella construye `app/`, la tienda sin instrumentar. Expórtala en cada terminal que abras.
 - Un log que `jq` no puede leer no es un log estructurado, aunque lo parezca.
 
 ## Instrucciones
 
-1. Desde la raíz del repositorio, levanta tu tienda y comprueba el punto de partida:
+1. Desde la raíz del repositorio, crea tu tienda a partir de `app/` y aplícale la capa de la semana. Se hace una sola vez:
    ```bash
-   export TIENDA=bootcamp/week-02-logs_estructurados/3-proyecto/starter
+   mkdir mi-tienda
+   cp -r app/Dockerfile.python app/catalogo app/pedidos app/pagos app/notificaciones mi-tienda/
+   cp -r bootcamp/week-02-logs_estructurados/3-proyecto/starter/. mi-tienda/
+   ```
+   Levántala y comprueba el punto de partida:
+   ```bash
+   export TIENDA=mi-tienda
    ./scripts/lab-up.sh
    docker compose -f app/compose.yaml logs --no-log-prefix --tail 3 catalogo | jq .
    ```

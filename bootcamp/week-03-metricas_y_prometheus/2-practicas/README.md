@@ -1,11 +1,14 @@
 # Prácticas — Semana 03
 
-Seis labs de unos 60 minutos. Todos trabajan sobre tu copia de la tienda, la del proyecto de la semana: lo que hagas aquí es parte de tu entrega. Antes de empezar, desde la raíz del repositorio:
+Seis labs de unos 60 minutos. Todos trabajan sobre `mi-tienda/`, con los logs que le añadiste en la semana 02: lo que hagas aquí es parte de tu entrega. Antes de empezar, desde la raíz del repositorio, aplica la capa de la semana y levanta la tienda:
 
 ```bash
-export TIENDA=bootcamp/week-03-metricas_y_prometheus/3-proyecto/starter
+cp -r bootcamp/week-03-metricas_y_prometheus/3-proyecto/starter/. mi-tienda/
+export TIENDA=mi-tienda
 ./scripts/lab-up.sh metrics
 ```
+
+Aplica la capa una sola vez, antes de empezar: si la repites, sobrescribe lo que hayas cambiado en esos archivos.
 
 Cada vez que cambies código, `./scripts/lab-up.sh metrics` reconstruye solo lo que cambió. Cada vez que cambies `prometheus.yml`, basta con recargarlo (lab 04, paso 3).
 

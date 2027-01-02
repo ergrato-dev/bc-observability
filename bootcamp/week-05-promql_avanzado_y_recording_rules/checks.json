@@ -2,18 +2,19 @@
   "semana": "05",
   "titulo": "PromQL avanzado y recording rules",
   "perfil": "metrics",
+  "entrega": "mi-tienda",
   "checks": [
     {
       "id": "entrega-arranca",
       "descripcion": "La tienda de la entrega arranca con el perfil metrics, Prometheus carga su configuración y registra tráfico, también cobros fallidos (el autograding los provoca durante 30 s)",
-      "cmd": "TIENDA={proyecto} ./scripts/lab-up.sh metrics >/dev/null 2>&1 || { echo 'lab-up.sh falla'; exit 1; }; curl -s -X POST 127.0.0.1:9090/-/reload; prev=$(curl -s 127.0.0.1:18003/admin/faults); curl -s -X PUT 127.0.0.1:18003/admin/faults -H 'Content-Type: application/json' -d '{\"error_rate\":0.5,\"latency_ms\":80,\"jitter_ms\":40,\"timeout_rate\":0}' >/dev/null; sleep 30; curl -s -X PUT 127.0.0.1:18003/admin/faults -H 'Content-Type: application/json' -d \"$prev\" >/dev/null; sleep 30; ./scripts/promql.sh 'sum(increase(payment_failures_total[2m])) > 0'",
+      "cmd": "TIENDA={proyecto} ./scripts/lab-up.sh metrics >/dev/null 2>&1 || { echo 'lab-up.sh falla'; exit 1; }; curl -s -X POST 127.0.0.1:9090/-/reload; prev=$(curl -s 127.0.0.1:18003/admin/faults); curl -s -X PUT 127.0.0.1:18003/admin/faults -H 'Content-Type: application/json' -d '{\"error_rate\":0.5,\"latency_ms\":80,\"jitter_ms\":40,\"timeout_rate\":0}' >/dev/null; for _ in $(seq 30); do curl -s -o /dev/null 127.0.0.1:18001/products/1; sleep 1; done; curl -s -X PUT 127.0.0.1:18003/admin/faults -H 'Content-Type: application/json' -d \"$prev\" >/dev/null; sleep 30; ./scripts/promql.sh 'sum(increase(payment_failures_total[2m])) > 0'",
       "assert": "stdout~^\\{\\} [0-9]",
       "pista": "3-proyecto/README.md, punto de partida"
     },
     {
       "id": "config-valida",
       "descripcion": "promtool da por válidas la configuración de Prometheus y sus recording rules",
-      "cmd": "docker run --rm -u \"$(id -u)\" -v {raiz}/{proyecto}/prometheus:/w -w /w --entrypoint sh prom/prometheus:v3.15.1 -c 'promtool check config prometheus.yml'",
+      "cmd": "docker run --rm -u \"$(id -u)\" -v {raiz}/{proyecto}/prometheus:/w -w /w --entrypoint sh prom/prometheus:v3.17.0 -c 'promtool check config prometheus.yml'",
       "assert": "stdout~rules found",
       "pista": "2-practicas/lab-05-recording-rules/README.md, paso 3"
     },
@@ -90,7 +91,7 @@
     {
       "id": "regla-equivalente",
       "descripcion": "job:http_server_requests:rate5m da lo mismo (±10 %) que la consulta en crudo que sustituye",
-      "cmd": "./scripts/promql.sh 'abs(job:http_server_requests:rate5m{job=\"catalogo\"} - sum by (job) (rate(http_server_request_duration_seconds_count{job=\"catalogo\"}[5m]))) / sum by (job) (rate(http_server_request_duration_seconds_count{job=\"catalogo\"}[5m])) < 0.1 and timestamp(job:http_server_requests:rate5m{job=\"catalogo\"}) > time() - 60'",
+      "cmd": "T=$(./scripts/promql.sh 'timestamp(job:http_server_requests:rate5m{job=\"catalogo\"})' | awk '{print $2}'); ./scripts/promql.sh \"abs(job:http_server_requests:rate5m{job=\\\"catalogo\\\"} @ $T - sum by (job) (rate(http_server_request_duration_seconds_count{job=\\\"catalogo\\\"}[5m] @ $T))) / sum by (job) (rate(http_server_request_duration_seconds_count{job=\\\"catalogo\\\"}[5m] @ $T)) < 0.1 and timestamp(job:http_server_requests:rate5m{job=\\\"catalogo\\\"}) > time() - 60\"",
       "assert": "stdout~^job=\"catalogo\" ",
       "pista": "2-practicas/lab-05-recording-rules/README.md, paso 4"
     },
@@ -104,7 +105,7 @@
     {
       "id": "tests-pasan",
       "descripcion": "Los tests unitarios de tests/ pasan con promtool test rules",
-      "cmd": "docker run --rm -u \"$(id -u)\" -v {raiz}/{proyecto}/prometheus:/w -w /w --entrypoint sh prom/prometheus:v3.15.1 -c 'promtool test rules tests/*.yml'",
+      "cmd": "docker run --rm -u \"$(id -u)\" -v {raiz}/{proyecto}/prometheus:/w -w /w --entrypoint sh prom/prometheus:v3.17.0 -c 'promtool test rules tests/*.yml'",
       "assert": "exit0",
       "pista": "2-practicas/lab-06-tests-con-promtool/README.md, paso 2"
     },
@@ -118,14 +119,14 @@
     {
       "id": "tests-detectan-4xx",
       "descripcion": "Los tests fallan si la regla de errores cuenta también los 4xx",
-      "cmd": "t=$(mktemp -d); cp -r {proyecto}/prometheus/. \"$t\"; docker run --rm -u \"$(id -u)\" -v $t:/w -w /w --entrypoint sh prom/prometheus:v3.15.1 -c 'promtool test rules tests/*.yml' >/dev/null 2>&1 || { echo 'los tests no pasan'; rm -rf \"$t\"; exit 0; }; sed -i 's/5\\.\\./[45]../' \"$t\"/rules/*.yml; docker run --rm -u \"$(id -u)\" -v $t:/w -w /w --entrypoint sh prom/prometheus:v3.15.1 -c 'promtool test rules tests/*.yml' >/dev/null 2>&1 && echo 'no lo detectan' || echo detectan; rm -rf \"$t\"",
+      "cmd": "t=$(mktemp -d); cp -r {proyecto}/prometheus/. \"$t\"; docker run --rm -u \"$(id -u)\" -v $t:/w -w /w --entrypoint sh prom/prometheus:v3.17.0 -c 'promtool test rules tests/*.yml' >/dev/null 2>&1 || { echo 'los tests no pasan'; rm -rf \"$t\"; exit 0; }; sed -i 's/5\\.\\./[45]../' \"$t\"/rules/*.yml; docker run --rm -u \"$(id -u)\" -v $t:/w -w /w --entrypoint sh prom/prometheus:v3.17.0 -c 'promtool test rules tests/*.yml' >/dev/null 2>&1 && echo 'no lo detectan' || echo detectan; rm -rf \"$t\"",
       "assert": "stdout~^detectan$",
       "pista": "2-practicas/lab-06-tests-con-promtool/README.md, paso 4"
     },
     {
       "id": "tests-detectan-reinicio",
       "descripcion": "Los tests fallan si job:orders_created:rate5m usa deriv en lugar de rate: cubren un reinicio de pedidos",
-      "cmd": "t=$(mktemp -d); cp -r {proyecto}/prometheus/. \"$t\"; docker run --rm -u \"$(id -u)\" -v $t:/w -w /w --entrypoint sh prom/prometheus:v3.15.1 -c 'promtool test rules tests/*.yml' >/dev/null 2>&1 || { echo 'los tests no pasan'; rm -rf \"$t\"; exit 0; }; sed -i 's/rate(orders_created_total/deriv(orders_created_total/' \"$t\"/rules/*.yml; docker run --rm -u \"$(id -u)\" -v $t:/w -w /w --entrypoint sh prom/prometheus:v3.15.1 -c 'promtool test rules tests/*.yml' >/dev/null 2>&1 && echo 'no lo detectan' || echo detectan; rm -rf \"$t\"",
+      "cmd": "t=$(mktemp -d); cp -r {proyecto}/prometheus/. \"$t\"; docker run --rm -u \"$(id -u)\" -v $t:/w -w /w --entrypoint sh prom/prometheus:v3.17.0 -c 'promtool test rules tests/*.yml' >/dev/null 2>&1 || { echo 'los tests no pasan'; rm -rf \"$t\"; exit 0; }; sed -i 's/rate(orders_created_total/deriv(orders_created_total/' \"$t\"/rules/*.yml; docker run --rm -u \"$(id -u)\" -v $t:/w -w /w --entrypoint sh prom/prometheus:v3.17.0 -c 'promtool test rules tests/*.yml' >/dev/null 2>&1 && echo 'no lo detectan' || echo detectan; rm -rf \"$t\"",
       "assert": "stdout~^detectan$",
       "pista": "2-practicas/lab-06-tests-con-promtool/README.md, paso 5"
     },

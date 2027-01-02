@@ -1,11 +1,14 @@
 # Prácticas — Semana 04
 
-Seis labs de unos 60 minutos. Esta semana no cambias código: consultas la tienda que instrumentaste en la semana 03. Las consultas que escribas aquí son las de la libreta del proyecto. Antes de empezar, desde la raíz del repositorio:
+Seis labs de unos 60 minutos. Esta semana no cambias código: consultas la tienda que instrumentaste en la semana 03. Las consultas que escribas aquí son las de la libreta del proyecto. Antes de empezar, desde la raíz del repositorio, aplica la capa de la semana (la libreta vacía) y levanta la tienda:
 
 ```bash
-export TIENDA=bootcamp/week-04-promql_fundamentos/3-proyecto/starter
+cp -r bootcamp/week-04-promql_fundamentos/3-proyecto/starter/. mi-tienda/
+export TIENDA=mi-tienda
 ./scripts/lab-up.sh metrics
 ```
+
+Aplica la capa una sola vez, antes de empezar: si la repites, sobrescribe lo que hayas cambiado en esos archivos.
 
 Deja la tienda en marcha unos minutos antes del lab 02: las ventanas de 5 minutos necesitan 5 minutos de datos, y las de 1 hora, una hora.
 

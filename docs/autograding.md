@@ -38,6 +38,7 @@ Un archivo por semana, en la raíz de la carpeta de la semana.
   "semana": "03",
   "titulo": "Métricas e instrumentación con Prometheus",
   "perfil": "metrics",
+  "entrega": "mi-tienda",
   "checks": [
     {
       "id": "metrics-catalogo",
@@ -64,6 +65,7 @@ Un archivo por semana, en la raíz de la carpeta de la semana.
 | `semana` | sí | Dos dígitos |
 | `titulo` | sí | Tema de la semana, igual que en el índice |
 | `perfil` | no | Perfil de laboratorio que tiene que estar levantado (solo informativo) |
+| `entrega` | no | Carpeta que se comprueba, desde la raíz. `mi-tienda` desde la semana 02; sin el campo, `3-proyecto/starter` |
 | `checks[].id` | sí | Identificador estable en kebab-case. **Nunca se renombra** |
 | `checks[].descripcion` | sí | Qué se comprueba, en una línea. **Se copia literal** a `3-proyecto/README.md` |
 | `checks[].cmd` | sí | Comando bash que se ejecuta desde la raíz del repositorio |
@@ -88,9 +90,13 @@ Ningún campo puede contener un tabulador ni un salto de línea.
 |---|---|
 | `{raiz}` | Ruta absoluta del repositorio |
 | `{semana}` | Ruta de la carpeta de la semana, p. ej. `bootcamp/week-03-metricas_y_prometheus` |
-| `{proyecto}` | `{semana}/3-proyecto/starter`; con `ENTREGA=solucion`, `{semana}/3-proyecto/solucion` |
+| `{proyecto}` | La entrega: la variable `ENTREGA` si la defines, el campo `entrega` o `{semana}/3-proyecto/starter`. Siempre una ruta desde la raíz |
 
-Apunta a los archivos del proyecto siempre con `{proyecto}`, nunca con `3-proyecto/starter` literal: así la misma comprobación valida la solución de referencia con `ENTREGA=solucion ./scripts/verificar-semana.sh NN`.
+Apunta a los archivos del proyecto siempre con `{proyecto}`, nunca con `mi-tienda` ni `3-proyecto/starter` literales: así la misma comprobación valida cualquier otra copia con `ENTREGA=<carpeta> ./scripts/verificar-semana.sh NN`.
+
+### `USO-IA.md`
+
+Además de las comprobaciones de la semana, el script exige `USO-IA.md` en la raíz de la entrega, sin campos `PENDIENTE`. No da puntos, pero sin él la entrega no se evalúa ([política](uso-de-ia.md)). En `mi-tienda/` es un solo archivo: cada semana le añades sus usos.
 
 ---
 
@@ -169,7 +175,7 @@ Por eso el Producto vale 30% y solo 60 de sus 100 puntos son automáticos.
 2. Comprueba el código de salida con `echo $?`.
 3. Añádela al `checks.json` con su `pista`.
 4. Copia la `descripcion` al `3-proyecto/README.md`.
-5. Corre `./scripts/verificar-semana.sh NN`: tiene que **fallar** contra el starter y **pasar** contra la solución. Una comprobación que nunca ha estado en rojo no se ha probado.
+5. Corre `./scripts/verificar-semana.sh NN`: tiene que **fallar** en el punto de partida de la semana y **pasar** con la solución. Una comprobación que nunca ha estado en rojo no se ha probado.
 
 ---
 

@@ -5,8 +5,8 @@
 # Uso:
 #   ./scripts/verificar-semana.sh 03        comprueba la Semana 03
 #   ./scripts/verificar-semana.sh --doctor  comprueba tu entorno
-#   ENTREGA=solucion ./scripts/verificar-semana.sh 03
-#                                           comprueba la solucion de referencia
+#   ENTREGA=<carpeta> ./scripts/verificar-semana.sh 03
+#                                           comprueba otra entrega (ruta desde la raiz)
 #
 # Este script no sabe nada de ninguna semana en concreto: lee las
 # comprobaciones de bootcamp/week-NN-*/checks.json y las ejecuta en el host.
@@ -160,6 +160,24 @@ verificar_semana() {
   echo "Semana $semana — $(jq -r '.titulo' "$archivo")  [perfil: $(jq -r '.perfil // "ninguno"' "$archivo")]"
   echo
 
+  # Que se comprueba: ENTREGA, el campo "entrega" de la semana o su starter/.
+  local proyecto
+  proyecto="${ENTREGA:-$(jq -r '.entrega // empty' "$archivo")}"
+  proyecto="${proyecto:-$dir/3-proyecto/starter}"
+  proyecto="${proyecto#"$RAIZ"/}"
+  proyecto="${proyecto%/}"
+  if [[ "$proyecto" == /* ]]; then
+    rojo "ENTREGA tiene que ser una ruta relativa a la raiz del repositorio: $proyecto"
+    exit 1
+  fi
+  if [[ ! -d "$proyecto" ]]; then
+    rojo "No existe la entrega: $proyecto"
+    gris "mi-tienda/ se crea en la Semana 02, lab 01, paso 1."
+    exit 1
+  fi
+  gris "Entrega: $proyecto"
+  echo
+
   local total=0 pasados=0
   local descripcion cmd asercion pista codigo salida
 
@@ -170,8 +188,7 @@ verificar_semana() {
     # Los marcadores dejan el checks.json independiente de rutas.
     cmd=${cmd//\{semana\}/$dir}
     cmd=${cmd//\{raiz\}/$RAIZ}
-    # El estudiante trabaja en starter/; el instructor valida solucion/.
-    cmd=${cmd//\{proyecto\}/$dir/3-proyecto/${ENTREGA:-starter}}
+    cmd=${cmd//\{proyecto\}/$proyecto}
 
     # `if` alrededor: con `set -e`, capturar el codigo de un comando que falla
     # a proposito requiere que la ejecucion este en un contexto condicional.
@@ -191,13 +208,22 @@ verificar_semana() {
   done < <(jq -r '.checks[] | [.id, .descripcion, .cmd, .assert, .pista] | join("\t")' "$archivo")
 
   echo
+  local resultado=0
   if (( pasados == total )); then
     verde "$pasados/$total comprobaciones superadas."
-    return 0
+  else
+    rojo "$pasados/$total comprobaciones superadas."
+    gris "Cada pista dice en que lab y en que paso se arregla."
+    resultado=1
   fi
-  rojo "$pasados/$total comprobaciones superadas."
-  gris "Cada pista dice en que lab y en que paso se arregla."
-  return 1
+
+  # Requisito de toda entrega, sin puntos: docs/uso-de-ia.md.
+  if [[ ! -f "$proyecto/USO-IA.md" ]] || grep -q PENDIENTE "$proyecto/USO-IA.md"; then
+    rojo "Falta $proyecto/USO-IA.md o tiene campos PENDIENTE: sin esa declaracion la entrega no se evalua."
+    gris "Plantilla: docs/plantillas/USO-IA.md"
+    resultado=1
+  fi
+  return "$resultado"
 }
 
 # ---------------------------------------------------------------------------

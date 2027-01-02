@@ -48,15 +48,15 @@ Desde la raíz del repositorio, con la tienda de la semana levantada.
 5. Una consulta desde un archivo. `curl` lee el valor de `--data-urlencode 'query@archivo'`, y Prometheus acepta comentarios `#` dentro de la consulta. Así evalúa el autograding la libreta:
    ```bash
    curl -s 127.0.0.1:9090/api/v1/query \
-     --data-urlencode "query@bootcamp/week-04-promql_fundamentos/3-proyecto/starter/libreta/01-pedidos-por-segundo.promql" | jq -c .
+     --data-urlencode "query@$TIENDA/libreta/01-pedidos-por-segundo.promql" | jq -c .
    ```
-   En el starter da `parse error: no expression found in input`: el archivo solo tiene comentarios. Cuando la escribas, el mismo comando devuelve el resultado.
+   Mientras no la escribas da `parse error: no expression found in input`: el archivo solo tiene comentarios. Cuando la escribas, el mismo comando devuelve el resultado.
 
 6. Escribe el informe. Copia `starter/informe.sh` y completa sus TODO: recibe la carpeta de la libreta, evalúa cada `.promql` con la API, imprime la pregunta (la primera línea del archivo) y debajo cada serie con sus labels y su valor redondeado, y avisa de las consultas que dan error o vienen vacías. Al final sale con 1 si alguna falló.
    ```bash
-   ./informe.sh bootcamp/week-04-promql_fundamentos/3-proyecto/starter/libreta
+   ./informe.sh "$TIENDA/libreta"
    ```
-   Contra la libreta del starter, las 20 consultas fallan. Úsalo durante el proyecto para ver tu avance.
+   Con la libreta sin escribir, las 20 consultas fallan. Úsalo durante el proyecto para ver tu avance.
 
 ## Criterios de éxito
 

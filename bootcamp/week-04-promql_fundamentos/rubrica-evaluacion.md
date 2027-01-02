@@ -138,7 +138,7 @@ La mal escrita responde `"status": "error"` con `errorType` y `error`. La correc
 | Imagen sin tag o con `latest` | Grave: −5 |
 | Puerto publicado en `0.0.0.0` en lugar de `127.0.0.1` | Grave: −5 |
 | `pip`/`requirements.txt` o `npm`/`package-lock.json` en la entrega | −5 |
-| Consulta copiada de la solución sin entenderla (no sabe explicar su forma) | −3 por consulta |
+| Consulta copiada sin entenderla (no sabe explicar su forma) | −3 por consulta |
 | `TODO` sin resolver en la entrega | −1 por cada uno |
 
 ---

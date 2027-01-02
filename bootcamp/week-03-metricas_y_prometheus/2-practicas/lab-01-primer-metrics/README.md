@@ -16,9 +16,9 @@ Exponer en `catalogo` un endpoint `/metrics` que Prometheus pueda leer y añadir
 
 Desde la raíz del repositorio.
 
-1. Levanta el perfil `metrics` con tu copia de la tienda y lee el formato de exposición en las métricas del propio Prometheus:
+1. Con la [capa de la semana](../README.md) ya aplicada, levanta el perfil `metrics` y lee el formato de exposición en las métricas del propio Prometheus:
    ```bash
-   export TIENDA=bootcamp/week-03-metricas_y_prometheus/3-proyecto/starter
+   export TIENDA=mi-tienda
    ./scripts/lab-up.sh metrics
    curl -s 127.0.0.1:9090/metrics | grep -A4 '^# HELP prometheus_http_requests_total'
    ```

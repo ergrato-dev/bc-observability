@@ -2,6 +2,7 @@
   "semana": "02",
   "titulo": "Logs estructurados con structlog y pino",
   "perfil": "core",
+  "entrega": "mi-tienda",
   "checks": [
     {
       "id": "entrega-arranca",

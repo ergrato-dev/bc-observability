@@ -14,10 +14,10 @@ Seleccionar exactamente las series que necesitas con matchers y distinguir un in
 
 ## Instrucciones
 
-Desde la raíz del repositorio, con la tienda de la semana levantada:
+Desde la raíz del repositorio, con la [capa de la semana](../README.md) aplicada:
 
 ```bash
-export TIENDA=bootcamp/week-04-promql_fundamentos/3-proyecto/starter
+export TIENDA=mi-tienda
 ./scripts/lab-up.sh metrics
 ```
 

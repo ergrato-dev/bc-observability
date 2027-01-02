@@ -14,10 +14,10 @@ Combinar series con labels distintos usando `on`, `ignoring`, `group_left` y `gr
 
 ## Instrucciones
 
-Desde la raíz del repositorio, con la tienda de la semana levantada:
+Desde la raíz del repositorio, con la [capa de la semana](../README.md) aplicada:
 
 ```bash
-export TIENDA=bootcamp/week-05-promql_avanzado_y_recording_rules/3-proyecto/starter
+export TIENDA=mi-tienda
 ./scripts/lab-up.sh metrics
 ```
 

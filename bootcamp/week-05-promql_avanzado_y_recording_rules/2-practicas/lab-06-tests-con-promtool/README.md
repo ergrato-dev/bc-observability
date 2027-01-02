@@ -17,7 +17,7 @@ Escribir tests unitarios de las recording rules con `promtool test rules`, con s
 Desde la raíz del repositorio. Trabajas en `$TIENDA/prometheus/tests/tienda_test.yml`. Para no repetir el comando de Docker, define una función en tu terminal:
 
 ```bash
-promtool() { docker run --rm -u "$(id -u)" -v "$PWD/$TIENDA/prometheus:/w" -w /w --entrypoint promtool prom/prometheus:v3.15.1 "$@"; }
+promtool() { docker run --rm -u "$(id -u)" -v "$PWD/$TIENDA/prometheus:/w" -w /w --entrypoint promtool prom/prometheus:v3.17.0 "$@"; }
 promtool test rules tests/tienda_test.yml
 ```
 
@@ -52,7 +52,7 @@ promtool test rules tests/tienda_test.yml
 4. ¿Detecta tu test que la regla de errores cuente también los 4xx? Rómpela en una copia y ejecuta los tests contra ella:
    ```bash
    t=$(mktemp -d); cp -r "$TIENDA/prometheus/." "$t"; sed -i 's/5\.\./[45]../' "$t"/rules/*.yml
-   docker run --rm -v "$t:/w" -w /w --entrypoint promtool prom/prometheus:v3.15.1 test rules tests/tienda_test.yml; rm -rf "$t"
+   docker run --rm -v "$t:/w" -w /w --entrypoint promtool prom/prometheus:v3.17.0 test rules tests/tienda_test.yml; rm -rf "$t"
    ```
    Pasa: tus series de entrada no tienen ningún 4xx, así que contar o no los 4xx da igual. Añade una serie `status_code="404"` de `pedidos` a 0,2/s, recalcula los valores esperados (el total cambia, los errores no) y repite: ahora la regla rota falla.
 

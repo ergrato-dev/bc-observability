@@ -14,19 +14,18 @@ En la semana 01 diagnosticaste dos averías con logs de texto y apuntaste lo que
 
 ## Punto de partida
 
+`mi-tienda/`, la copia de `app/` que creaste en el lab 01, más la capa de esta semana:
+
 ```
-starter/                     tu copia de la tienda: la de app/, con structlog y pino ya en los lockfiles
-├── Dockerfile.python
-├── catalogo/                FastAPI + uv
-├── pedidos/                 FastAPI + uv
-├── pagos/                   FastAPI + uv
-└── notificaciones/          Express + pnpm
+starter/                     se copia sobre mi-tienda/ (lab 01, paso 1)
+├── catalogo/ pedidos/ pagos/   pyproject.toml y uv.lock con structlog
+└── notificaciones/             package.json y pnpm-lock.yaml con pino
 ```
 
-Los labs ya hicieron buena parte del trabajo en `starter/`. Se construye y se arranca con:
+Los labs ya hicieron buena parte del trabajo en `mi-tienda/`. Se construye y se arranca con:
 
 ```bash
-export TIENDA=bootcamp/week-02-logs_estructurados/3-proyecto/starter
+export TIENDA=mi-tienda
 ./scripts/lab-up.sh
 ```
 

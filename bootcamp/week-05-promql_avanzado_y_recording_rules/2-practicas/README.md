@@ -1,11 +1,14 @@
 # Prácticas — Semana 05
 
-Seis labs de unos 60 minutos. Los cuatro primeros amplían PromQL; los dos últimos construyen el entregable de la semana en tu copia de la tienda: las recording rules y sus tests. Antes de empezar, desde la raíz del repositorio:
+Seis labs de unos 60 minutos. Los cuatro primeros amplían PromQL; los dos últimos construyen el entregable de la semana en tu copia de la tienda: las recording rules y sus tests. Antes de empezar, desde la raíz del repositorio, aplica la capa de la semana (una regla a medias y su archivo de tests) y levanta la tienda:
 
 ```bash
-export TIENDA=bootcamp/week-05-promql_avanzado_y_recording_rules/3-proyecto/starter
+cp -r bootcamp/week-05-promql_avanzado_y_recording_rules/3-proyecto/starter/. mi-tienda/
+export TIENDA=mi-tienda
 ./scripts/lab-up.sh metrics
 ```
+
+Aplica la capa una sola vez, antes de empezar: si la repites, sobrescribe lo que hayas cambiado en esos archivos.
 
 Cada vez que cambies `prometheus.yml` o un archivo de `rules/`, valida con `promtool` y recarga con `curl -s -X POST 127.0.0.1:9090/-/reload` (lab 05, paso 3).
 

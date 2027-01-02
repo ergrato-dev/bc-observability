@@ -56,7 +56,7 @@ Se consultan sin `_bucket` ni `le`: `histogram_quantile(0.9, sum(rate(x[5m])))`,
 
 ```bash
 ./scripts/promql.sh 'up * on(job, instance) group_left(version) python_info'
-# instance="tienda-pedidos-1",job="pedidos",version="3.14.10" 1
+# instance="tienda-pedidos-1",job="pedidos",version="3.14.11" 1
 ```
 
 Lo practicas desde el [lab-01](../2-practicas/lab-01-vector-matching/README.md); las recording rules, en la [siguiente lectura](02-recording-rules-y-tests.md).

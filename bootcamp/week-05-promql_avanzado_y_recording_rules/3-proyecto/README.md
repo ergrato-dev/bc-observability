@@ -14,23 +14,21 @@ La libreta de la semana 04 responde las preguntas de la tienda, pero cada panel 
 
 ## Punto de partida
 
+Tu tienda de la semana anterior, `mi-tienda/`, más la capa de esta semana:
+
 ```
-starter/                     la solución de la semana 04
-├── Dockerfile.python
-├── catalogo/ pedidos/ pagos/ notificaciones/
-├── libreta/                 las 20 consultas de la semana 04
+starter/                     se copia sobre mi-tienda/ antes del lab 01
 └── prometheus/
-    ├── prometheus.yml       sin rule_files: lo añades en el lab 05
     ├── rules/
-    │   └── tienda.yml       nuevo: una regla a medias
+    │   └── tienda.yml       una regla a medias
     └── tests/
-        └── tienda_test.yml  nuevo: sin tests
+        └── tienda_test.yml  sin tests
 ```
 
-Se arranca con:
+Tu `prometheus.yml` todavía no tiene `rule_files`: lo añades en el lab 05. Se arranca con:
 
 ```bash
-export TIENDA=bootcamp/week-05-promql_avanzado_y_recording_rules/3-proyecto/starter
+export TIENDA=mi-tienda
 ./scripts/lab-up.sh metrics
 ```
 

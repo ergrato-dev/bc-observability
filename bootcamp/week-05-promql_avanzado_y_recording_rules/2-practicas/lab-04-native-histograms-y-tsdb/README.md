@@ -32,7 +32,7 @@ Desde la raíz del repositorio, con la tienda de la semana levantada. Copia `sta
    ```
    Sin `always_scrape_classic_histograms`, un target que expone las dos formas solo guarda la nativa, y los paneles que usan `_bucket` se quedan vacíos. Valida y recarga:
    ```bash
-   docker run --rm -v "$PWD/$TIENDA/prometheus:/w" -w /w --entrypoint promtool prom/prometheus:v3.15.1 check config prometheus.yml
+   docker run --rm -v "$PWD/$TIENDA/prometheus:/w" -w /w --entrypoint promtool prom/prometheus:v3.17.0 check config prometheus.yml
    curl -s -X POST 127.0.0.1:9090/-/reload
    ```
 

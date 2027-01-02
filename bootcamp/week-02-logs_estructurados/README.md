@@ -19,7 +19,7 @@ Al terminar esta semana, podrás:
 
 - [Semana 01](../week-01-que_es_observabilidad/README.md) completada
 - Perfil de laboratorio: `core` (`./scripts/lab-up.sh`, ~0,5 GB de RAM)
-- Esta semana la tienda se construye desde tu copia en `3-proyecto/starter/`: `export TIENDA=bootcamp/week-02-logs_estructurados/3-proyecto/starter` antes de `./scripts/lab-up.sh`. structlog y pino ya están en los lockfiles: no necesitas uv ni pnpm en tu máquina.
+- Esta semana creas `mi-tienda/`, tu copia de la tienda, y la conservas hasta el final del bootcamp ([lab 01](2-practicas/lab-01-logs-json-con-structlog/README.md), paso 1). structlog y pino ya están en los lockfiles: no necesitas uv ni pnpm en tu máquina.
 
 ## Contenido
 
@@ -56,7 +56,7 @@ Diagramas de apoyo en [0-assets/](0-assets/01-pipeline-de-un-log.svg); recursos 
 
 ## Verificación de completitud
 
-Desde la raíz del repositorio (el autograding reconstruye la tienda desde `3-proyecto/starter/`):
+Desde la raíz del repositorio (el autograding reconstruye la tienda desde `mi-tienda/`):
 
 ```bash
 ./scripts/verificar-semana.sh 02

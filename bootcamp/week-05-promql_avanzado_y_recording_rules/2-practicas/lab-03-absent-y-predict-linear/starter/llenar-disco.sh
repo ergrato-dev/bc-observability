@@ -11,7 +11,7 @@
 
 set -euo pipefail
 
-IMAGEN=prom/prometheus:v3.15.1   # ya descargada: trae sh y dd
+IMAGEN=prom/prometheus:v3.17.0   # ya descargada: trae sh y dd
 
 if [[ "${1:-}" == "--vaciar" ]]; then
   docker rm -f tienda-relleno >/dev/null 2>&1 || true

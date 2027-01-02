@@ -6,14 +6,19 @@ Un solo proyecto atraviesa las 22 semanas: una tienda online pequeña hecha de m
 
 ## Tu copia de la tienda
 
-`app/` es siempre la tienda sin instrumentar. Desde la semana 02, cada semana que cambia código trae su propia copia en `3-proyecto/starter/`: la solución de referencia de la semana anterior, con las dependencias nuevas ya en sus lockfiles. Así todos empiezan cada semana desde el mismo punto, aunque la anterior no te quedara perfecta.
+`app/` es siempre la tienda sin instrumentar y no se toca. En la semana 02 creas tu copia, `mi-tienda/`, y la conservas hasta el final del bootcamp: cada semana le añades una capa y la siguiente parte de lo que tú dejaste.
+
+Lo nuevo de cada semana está en su `3-proyecto/starter/`: dependencias ya resueltas en los lockfiles, archivos de configuración con huecos por completar. Lo copias una vez sobre tu tienda, antes del primer lab:
 
 ```bash
-export TIENDA=bootcamp/week-02-logs_estructurados/3-proyecto/starter
-./scripts/lab-up.sh        # construye catalogo, pedidos, pagos y notificaciones desde $TIENDA
+cp -r bootcamp/week-03-metricas_y_prometheus/3-proyecto/starter/. mi-tienda/
+export TIENDA=mi-tienda
+./scripts/lab-up.sh metrics   # construye catalogo, pedidos, pagos y notificaciones desde $TIENDA
 ```
 
-Desde la semana 03, la copia incluye también la configuración de los backends que la semana enseña (`prometheus/prometheus.yml` y, más adelante, reglas, dashboards y alertas): `compose.yaml` la monta desde `$TIENDA`, porque también es parte de tu entrega.
+Haz commit de `mi-tienda/` al cerrar cada semana, antes de aplicar la capa siguiente: así puedes volver atrás. Si una semana no te pasa el autograding, arréglala antes de seguir, porque la siguiente la necesita. Si te quedas bloqueado, pide el punto de partida a tu instructor.
+
+Desde la semana 03, tu copia incluye también la configuración de los backends (`prometheus/prometheus.yml` y, más adelante, reglas, dashboards y alertas): `compose.yaml` la monta desde `$TIENDA`, porque también es parte de tu entrega.
 
 Sin `TIENDA`, `lab-up.sh` vuelve a construir `app/`. Tus cambios no se pierden (siguen en tu carpeta), pero dejan de estar en marcha.
 

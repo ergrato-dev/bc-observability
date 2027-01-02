@@ -30,7 +30,7 @@
 
 | Término | Definición en una línea | Ejemplo |
 |---|---|---|
-| Métrica *info* | Serie con valor 1 cuyos labels describen algo (versión, plataforma) para unirlos a otras métricas | `python_info{version="3.14.10"}` |
+| Métrica *info* | Serie con valor 1 cuyos labels describen algo (versión, plataforma) para unirlos a otras métricas | `python_info{version="3.14.11"}` |
 | Modificador `@` | Fija la evaluación de un selector en un instante absoluto | `rate(x[5m] @ end())` |
 
 ## N

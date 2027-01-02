@@ -24,7 +24,8 @@ Al terminar esta semana, podrás:
 
 ## Prerrequisitos
 
-- Semanas 01–NN-1 completadas
+- Semanas 01–NN-1 completadas, con sus requisitos en verde: sigues sobre `mi-tienda/`
+- Antes del lab 01, aplica la capa de la semana ([prácticas](2-practicas/README.md))
 - Perfil de laboratorio: `<perfil>` (`./scripts/lab-up.sh <perfil>`, ~X GB de RAM)
 
 ## Contenido
@@ -196,10 +197,14 @@ Responde por escrito antes de abrir cada respuesta. Cada pregunta vale 3 puntos:
 
 <Situación concreta: qué pregunta no se puede responder hoy sobre la tienda y quién la necesita.>
 
+<!-- El aviso uso-ia va aquí y en la rúbrica, antes del primer `##`. Lo pone aplicar.py (bc-instructor/integridad-academica). -->
+
 ## Punto de partida
 
+`mi-tienda/`, más la capa de esta semana:
+
 ```
-starter/
+starter/                     solo lo nuevo; se copia sobre mi-tienda/ antes del lab 01
 ├── <archivos que entrega el starter>
 ```
 
@@ -238,6 +243,7 @@ Contrato completo en [`docs/autograding.md`](../docs/autograding.md).
   "semana": "NN",
   "titulo": "Tema",
   "perfil": "core",
+  "entrega": "mi-tienda",
   "checks": [
     {
       "id": "targets-up",

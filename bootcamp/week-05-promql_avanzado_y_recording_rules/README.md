@@ -19,7 +19,7 @@ Al terminar esta semana, podrás:
 
 - [Semana 04](../week-04-promql_fundamentos/README.md) completada
 - Perfil de laboratorio: `metrics` (`./scripts/lab-up.sh metrics`, ~0,7 GB de RAM)
-- Esta semana la tienda se construye desde tu copia en `3-proyecto/starter/`, la solución de la semana 04: `export TIENDA=bootcamp/week-05-promql_avanzado_y_recording_rules/3-proyecto/starter` antes de `./scripts/lab-up.sh metrics`. El lab 03 escribe 1,5 GB en un volumen de Docker durante 5 minutos y lo borra al terminar.
+- Sigues sobre `mi-tienda/`, con los requisitos de las semanas 03 y 04 en verde. Antes del lab 01, aplica la [capa de la semana](2-practicas/README.md). El lab 03 escribe 1,5 GB en un volumen de Docker durante 5 minutos y lo borra al terminar.
 
 ## Contenido
 
@@ -56,7 +56,7 @@ Diagramas de apoyo en [0-assets/](0-assets/01-group-left-muchos-a-uno.svg); recu
 
 ## Verificación de completitud
 
-Desde la raíz del repositorio (el autograding reconstruye la tienda desde `3-proyecto/starter/` con el perfil `metrics`, recarga Prometheus y ejecuta tus tests contra versiones rotas de tus reglas):
+Desde la raíz del repositorio (el autograding reconstruye la tienda desde `mi-tienda/` con el perfil `metrics`, recarga Prometheus y ejecuta tus tests contra versiones rotas de tus reglas):
 
 ```bash
 ./scripts/verificar-semana.sh 05

@@ -19,7 +19,7 @@ Al terminar esta semana, podrás:
 
 - [Semana 03](../week-03-metricas_y_prometheus/README.md) completada
 - Perfil de laboratorio: `metrics` (`./scripts/lab-up.sh metrics`, ~0,6 GB de RAM)
-- Esta semana la tienda se construye desde tu copia en `3-proyecto/starter/`, que es la solución de la semana 03 sin cambios de código: `export TIENDA=bootcamp/week-04-promql_fundamentos/3-proyecto/starter` antes de `./scripts/lab-up.sh metrics`. Déjala en marcha: las consultas de 1 hora necesitan una hora de datos.
+- Sigues sobre `mi-tienda/`, con los requisitos de la semana 03 en verde: las consultas usan esas métricas. Antes del lab 01, aplica la [capa de la semana](2-practicas/README.md). Deja la tienda en marcha: las consultas de 1 hora necesitan una hora de datos.
 
 ## Contenido
 
@@ -56,7 +56,7 @@ Diagramas de apoyo en [0-assets/](0-assets/01-rate-a-traves-de-un-reinicio.svg);
 
 ## Verificación de completitud
 
-Desde la raíz del repositorio (el autograding reconstruye la tienda desde `3-proyecto/starter/` con el perfil `metrics` y evalúa cada consulta de la libreta contra la API de Prometheus):
+Desde la raíz del repositorio (el autograding reconstruye la tienda desde `mi-tienda/` con el perfil `metrics` y evalúa cada consulta de la libreta contra la API de Prometheus):
 
 ```bash
 ./scripts/verificar-semana.sh 04

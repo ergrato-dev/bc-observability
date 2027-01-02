@@ -2,6 +2,7 @@
   "semana": "03",
   "titulo": "Métricas e instrumentación con Prometheus",
   "perfil": "metrics",
+  "entrega": "mi-tienda",
   "checks": [
     {
       "id": "entrega-arranca",

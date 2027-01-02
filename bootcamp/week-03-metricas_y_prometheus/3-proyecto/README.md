@@ -14,21 +14,20 @@ En la semana 02 la tienda aprendió a contar lo que le pasa a cada pedido, líne
 
 ## Punto de partida
 
+Tu tienda de la semana anterior, `mi-tienda/`, más la capa de esta semana:
+
 ```
-starter/                     la solución de la semana 02, con prometheus-client y @prometheus-io/client ya en los lockfiles
-├── Dockerfile.python
-├── catalogo/                FastAPI + uv
-├── pedidos/                 FastAPI + uv
-├── pagos/                   FastAPI + uv
-├── notificaciones/          Express + pnpm
+starter/                     se copia sobre mi-tienda/ antes del lab 01
+├── catalogo/ pedidos/ pagos/   pyproject.toml y uv.lock con prometheus-client
+├── notificaciones/             package.json y pnpm-lock.yaml con @prometheus-io/client
 └── prometheus/
-    └── prometheus.yml       nuevo: la configuración de Prometheus es parte de tu entrega
+    └── prometheus.yml          la configuración de Prometheus es parte de tu entrega
 ```
 
-Los labs ya hicieron buena parte del trabajo en `starter/`. Se construye y se arranca con:
+Los labs ya hicieron buena parte del trabajo en `mi-tienda/`. Se construye y se arranca con:
 
 ```bash
-export TIENDA=bootcamp/week-03-metricas_y_prometheus/3-proyecto/starter
+export TIENDA=mi-tienda
 ./scripts/lab-up.sh metrics
 ```
 

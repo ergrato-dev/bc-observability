@@ -1,6 +1,6 @@
 # Prácticas — Semana 01
 
-Todos los labs usan el perfil `core`: `./scripts/lab-up.sh` desde la raíz del repositorio. Trabaja en la carpeta `starter/` de cada lab; `solucion/` es la referencia para cuando termines.
+Todos los labs usan el perfil `core`: `./scripts/lab-up.sh` desde la raíz del repositorio. Trabaja en la carpeta `starter/` de cada lab.
 
 | # | Lab | Objetivo | Tiempo |
 |---|---|---|:--:|
